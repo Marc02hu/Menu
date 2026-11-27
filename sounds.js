@@ -66,6 +66,7 @@ function readMenu() {
             "Select Read Menu to start listening.";
     };
 
+    window.speechSynthesis.resume();
     window.speechSynthesis.speak(currentSpeech);
 }
 
@@ -87,10 +88,8 @@ if ("speechSynthesis" in window) {
     });
 
     window.addEventListener("load", function () {
-        statusText.textContent =
-            "Select Read Menu if reading does not start automatically.";
-
-        readMenu();
+    statusText.textContent =
+        "Tap Read Menu to start listening.";
     });
 
 
