@@ -84,7 +84,7 @@
     } else if (state === "processing") {
       voiceLabel.textContent = "Processing…";
     } else {
-      voiceLabel.textContent = "Hold to speak";
+      voiceLabel.textContent = "Tap to speak";
     }
   }
 
@@ -489,24 +489,19 @@
     filterMenu(transcript);
   };
 
-  // Mouse and touch: hold to speak, release to submit.
-  voiceButton.addEventListener("pointerdown", event => {
-    if (
-      !event.isPrimary ||
-      event.button !== 0 ||
-      busy ||
-      state !== "idle"
-    ) {
-      return;
+  // Tap once to start, then tap again to finish.
+  voiceButton.addEventListener("click", () => {
+    if (busy) return;
+
+    if (state === "idle") {
+      startListening();
+    } else {
+      finishListening();
     }
+  });
 
+  voiceButton.addEventListener("contextmenu", event => {
     event.preventDefault();
-    voiceButton.focus();
-
-    heldPointer = event.pointerId;
-    voiceButton.setPointerCapture(event.pointerId);
-
-    startListening();
   });
 
   voiceButton.addEventListener("pointerup", event => {
